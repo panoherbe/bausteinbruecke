@@ -9,7 +9,10 @@ Angabe, ob sie übernommen, umgewandelt, nicht abbildbar oder eine offene Refere
 
 ![Rundgang: Baustein übersetzen, im Werkzeug prüfen, Bericht, neue Version, drei Werkzeuge, Störung](medien/rundgang.gif)
 
-*Rundgang, 85 s, ohne Ton. Gezeigt wird die Vorführung mit den Ergebnissen des Messlaufs vom 13.11.2026.*
+*Rundgang, 85 s, ohne Ton. Gezeigt wird die Vorführung mit den Ergebnissen des Messlaufs vom 13.11.2026. Das Video zeigt den Stand von damals, als der Code noch offen war; heute ist dieses Repository eine Demo-Version.*
+
+> **Demo-Version.** Dieses Repository zeigt Bilder, Messwerte und Prüfprotokolle des Prototyps. Der Quellcode ist nicht Teil der Demo-Version. Fassungen bis einschließlich Commit `c6137e8` stehen unter AGPL-3.0 und bleiben unter dieser Lizenz; ab dem Commit „Demo-Version“ (14.12.2026) gilt: alle Rechte vorbehalten.
+> **Vorführung und Einsicht im Termin für Verwaltungen, Vergabestellen und Partner auf Anfrage:** [kontakt@panoherbe.com](mailto:kontakt@panoherbe.com).
 
 ## Was Sie hier prüfen können
 
@@ -23,26 +26,11 @@ Angabe, ob sie übernommen, umgewandelt, nicht abbildbar oder eine offene Refere
 | **Wiederholbare Tests** | 14 automatische Tests in 7,8 s, darunter das Testszenario „eine Bausteinänderung erreicht alle Werkzeuge“ |
 | **Bewertung für kleine und mittlere Unternehmen** | abgeleiteter Bausteintyp: 7 Zeilen Regel; neue Gegenstelle: ein Adapter mit 12–16 Zeilen; Lizenzkosten 0 €; Wachstum bis 600 Bausteine gemessen (vervielfältigt, also simuliert) |
 
-## In zwei Minuten selbst prüfen
-
-1. **Ohne Installation:** die [Vorführung](https://www.panoherbe.com/projekte/bausteinbruecke) durchklicken (vier
-   Schritte, etwa drei Minuten). Sie zeigt die aufgezeichneten Ergebnisse des Messlaufs; im Browser läuft kein Werkzeug.
-2. **Lesen:** der [Messbericht vom 13.11.2026](nachweis/2026-11-13/BERICHT.md), die erzeugten SysML-Texte und das
-   Übertragungsprotokoll im selben Ordner.
-3. **Selbst laufen lassen** (Docker; nach dem Testlauf belegten Prüfdienst und Gegenstellen zusammen rund 1 GB
-   Arbeitsspeicher, gemessen am 13.11.2026, [`speicher.txt`](nachweis/2026-11-13/speicher.txt)):
-
-   ```bash
-   docker compose up -d --wait pruefer gegenstellen   # offizielle SysML-v2-Software und nachgebildete Werkzeuge
-   docker compose run --rm test                        # alle Tests, etwa 10 Sekunden
-   docker compose run --rm messen                      # der ganze Messlauf, schreibt nachweis/<datum>/
-   ```
-
 ## So funktioniert es
 
 ```
 Bausteinbeschreibung (YAML, je Baustein und Version)
-   │  Regel je Bausteintyp (bruecke/regeln/*.yaml)
+   │  Regel je Bausteintyp (eine kurze Datei)
    ▼
 SysML v2 (Textnotation) ── Prüfung in der OMG-Pilotimplementierung ── Rückweg: jede Angabe im JSON-Export wiederfinden
    │                                                                     │
@@ -63,19 +51,6 @@ Anforderungsstand fehlt); sie wird gemeldet, nie erfunden.
 **Ampel je Lauf:** grün, wenn alles übertragen ist; gelb, wenn alles da ist, aber mit gemeldeten Hinweisen; rot, wenn
 mindestens ein Vorgang offen ist. Ein halbes Ergebnis zählt nie als Erfolg.
 
-## Aufbau
-
-| Ordner | Was darin liegt |
-|---|---|
-| [`bruecke/`](bruecke) | der Kern: `abbilden.py` (Regeln → SysML v2 und Bericht), `rueckweg.py`, `vergleich.py`, `kern.py` (Prüfung, Schlüssel, Wiederholung, Protokoll), `adapter.py` (die drei Anschlüsse), `regeln/`, `einheiten.py` |
-| [`beispiele/`](beispiele) | erfundene Bausteinbeschreibungen von zwei Demonstratoren und der Anforderungsstand |
-| [`pruefer/`](pruefer) | Prüf- und Exportdienst mit der OMG-SysML-v2-Pilotimplementierung (Jupyter-Kernel) |
-| [`gegenstellen/`](gegenstellen) | die drei Werkzeuge, nachgebildet und gezielt störbar |
-| [`tests/`](tests) | das Testszenario und die Störfälle |
-| [`nachweis/`](nachweis) | Messläufe: Bericht, Ergebnisse, erzeugte Texte, Protokoll |
-| [`demo/`](demo) | die Vorführung im Browser (eine Datei, ohne Netzanfragen) |
-| [`medien/`](medien) | Rundgang als Video und GIF, Bilder |
-
 ## Was der Prototyp noch nicht ist
 
 - Die drei Werkzeuge sind **nachgebildet**. In einem Projekt treten die echten Zugänge an ihre Stelle; der Kern bleibt,
@@ -84,16 +59,8 @@ mindestens ein Vorgang offen ist. Ein halbes Ergebnis zählt nie als Erfolg.
 - Es gibt keinen Rückweg vom Werkzeug in die Quelle, keine Anmeldung und keine Rechteverwaltung.
 - Gemessen ist auf einem Kleinrechner, nicht auf einem echten PLM- oder Graph-System.
 
-## Technik
-
-Python 3.13, PyYAML, rdflib, pySHACL, jsonschema; OMG SysML v2 Pilot Implementation (`jupyter-sysml-kernel`
-0.63.1) im eigenen Container. Keine Datenbank, keine Cloud, keine Lizenzkosten. Arbeitsspeicher (gemessen 13.11.2026,
-[`speicher.txt`](nachweis/2026-11-13/speicher.txt)): Prüfdienst frisch 0,6 GB, nach dem Testlauf knapp 1 GB, nach dem ganzen
-Messlauf mit 600 Bausteinen 5,8 GB; Gegenstellen 31 MB.
-
 ## Lizenz
 
-Quellcode: [AGPL-3.0](LICENSE). Die OMG-Pilotimplementierung steht unter EPL-2.0 und wird nur als Container genutzt.
-Für Projekte sind andere Lizenzbedingungen nach Absprache möglich.
+© 2026 Panagiotis Herbe, alle Rechte vorbehalten ([`LICENSE`](LICENSE)). Diese Demo-Version ist nicht unter einer offenen Lizenz veröffentlicht; Nutzung und Betrieb nur mit Vertrag. Fassungen bis einschließlich Commit `c6137e8` stehen unter AGPL-3.0 und bleiben unter dieser Lizenz. Fremde Bestandteile behalten ihre eigene Lizenz: OMG SysML v2 Pilot Implementation (EPL-2.0).
 
-Panagiotis Herbe · [panoherbe.com](https://www.panoherbe.com)
+Panagiotis Herbe · [panoherbe.com](https://panoherbe.com) · [kontakt@panoherbe.com](mailto:kontakt@panoherbe.com)
