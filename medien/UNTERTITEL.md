@@ -18,6 +18,6 @@ Das Video [`rundgang.mp4`](rundgang.mp4) (85 s, ohne Ton) zeigt die Vorführung 
 - **0:59** Und wenn etwas schiefgeht?
 - **1:00** Fällt ein Werkzeug aus: drei Versuche, dann „offen“. Später nachgeholt, ohne doppelten Eintrag.
 - **1:06** Zum Schluss: was gemessen ist und was eine Erweiterung kostet.
-- **1:08** 14 von 14 Tests bestanden. Keine Lizenzkosten. Ein neuer Bausteintyp: 7 Zeilen.
+- **1:08** 14 von 14 Tests bestanden. Keine Lizenzkosten (Stand des Videos; heute: keine Lizenzgebühr je Arbeitsplatz, Nutzungsrechte mit dem Auftrag). Ein neuer Bausteintyp: 7 Zeilen.
 - **1:12** Karte „Gemessen am 13.11.2026“: 99 von 99 Angaben nach dem Rückweg aus der offiziellen SysML-v2-Software wiedergefunden · Jede Angabe im Bericht: übernommen, umgewandelt, nicht abbildbar oder offen; Abweichungen mit Grund · 0 Dubletten nach Ausfall, verlorener Antwort und erneutem Senden (Werkzeuge nachgebildet) · 14 von 14 Tests: eine Änderung erreicht alle Werkzeuge, mit allen Störfällen. (Beispielbausteine synthetisch · Werkzeuge im Prototyp nachgebildet)
-- **1:19** Endkarte „Selbst ausprobieren“: panoherbe.com/projekte/bausteinbruecke. Die Vorführung läuft im Browser, ohne Installation. (Stand des Videos vom 13.11.2026: Die Karte und die Fußzeile der Vorführung nennen noch den damals offenen Quellcode unter AGPL-3.0 und Docker; heute ist das Repository eine Demo-Version.)
+- **1:19** Endkarte „Selbst ausprobieren“: panoherbe.com/projekte/bausteinbruecke. Die Vorführung läuft im Browser, ohne Installation. (Stand des Videos vom 13.11.2026: Titelkarte, Endkarte und Fußzeile der Vorführung nennen noch den damals offenen Quellcode unter AGPL-3.0 und Docker; heute ist das Repository eine Demo-Version.)

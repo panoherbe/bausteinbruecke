@@ -11,12 +11,12 @@ Angabe, ob sie übernommen, umgewandelt, nicht abbildbar oder eine offene Refere
 
 *Rundgang, 85 s, ohne Ton. Gezeigt wird die Vorführung mit den Ergebnissen des Messlaufs vom 13.11.2026. Das Video zeigt den Stand von damals, als der Code noch offen war; heute ist dieses Repository eine Demo-Version.*
 
-> **Demo-Version.** Dieses Repository zeigt Bilder, Messwerte und Prüfprotokolle des Prototyps. Der Quellcode ist nicht Teil der Demo-Version. Fassungen bis einschließlich Commit `c6137e8` stehen unter AGPL-3.0 und bleiben unter dieser Lizenz; ab dem Commit „Demo-Version“ (14.12.2026) gilt: alle Rechte vorbehalten.
+> **Demo-Version.** Dieses Repository zeigt Bilder, Messwerte und Prüfprotokolle des Prototyps. Der Quellcode ist nicht Teil der Demo-Version. Fassungen bis einschließlich Commit `c6137e8` stehen unter AGPL-3.0-only und bleiben unter dieser Lizenz; ab dem Commit „Demo-Version“ (14.12.2026) gilt: alle Rechte vorbehalten.
 > **Vorführung und Einsicht im Termin für Verwaltungen, Vergabestellen und Partner auf Anfrage:** [kontakt@panoherbe.com](mailto:kontakt@panoherbe.com).
 
 ## Was Sie hier prüfen können
 
-| Was ein Integrationsprojekt braucht | läuft hier schon (gemessen am 13.11.2026) |
+| Was ein Integrationsprojekt braucht | läuft im Prototyp (gemessen am 13.11.2026) |
 |---|---|
 | Bausteine nach SysML v2 bringen, mit **einer Regel je Bausteintyp** statt je Werkzeug | 6 Bausteine aus zwei Demonstratoren (Roboterarm, Flurförderfahrzeug); das Ergebnis ist in der offiziellen SysML-v2-Software der OMG gültig |
 | **Nichts geht still verloren** | Der Bericht nennt jede der 101 Angaben mit Grund; nach dem Rückweg aus dem Werkzeug sind **99 von 99 Angaben** wieder da |
@@ -24,7 +24,7 @@ Angabe, ob sie übernommen, umgewandelt, nicht abbildbar oder eine offene Refere
 | **Drei Anschlüsse** auf einem gemeinsamen Kern | KI-Assistenz (REST/JSON), Modellverwaltung (Stände mit Vorgänger), Wissensgraph (RDF, vor dem Senden mit SHACL geprüft) |
 | **Störungen** werden sichtbar statt still (gegen nachgebildete Werkzeuge) | Werkzeug fällt aus → „offen“ im Protokoll, der nächste Lauf holt nach; Antwort geht verloren → **0 Dubletten**; paralleler Stand → Konflikt, nichts überschrieben; unbekannter Begriff → abgelehnt mit Grund |
 | **Wiederholbare Tests** | 14 automatische Tests in 7,8 s, darunter das Testszenario „eine Bausteinänderung erreicht alle Werkzeuge“ |
-| **Bewertung für kleine und mittlere Unternehmen** | abgeleiteter Bausteintyp: 7 Zeilen Regel; neue Gegenstelle: ein Adapter mit 12–16 Zeilen; Lizenzkosten 0 €; Wachstum bis 600 Bausteine gemessen (vervielfältigt, also simuliert) |
+| **Bewertung für kleine und mittlere Unternehmen** | abgeleiteter Bausteintyp: 7 Zeilen Regel; neue Gegenstelle: ein Adapter mit 12–16 Zeilen; keine Lizenzgebühr je Arbeitsplatz, Fremdbausteine offen, Nutzungsrechte mit dem Auftrag; Wachstum bis 600 Bausteine gemessen (vervielfältigt, also simuliert) |
 
 ## So funktioniert es
 
@@ -61,6 +61,6 @@ mindestens ein Vorgang offen ist. Ein halbes Ergebnis zählt nie als Erfolg.
 
 ## Lizenz
 
-© 2026 Panagiotis Herbe, alle Rechte vorbehalten ([`LICENSE`](LICENSE)). Diese Demo-Version ist nicht unter einer offenen Lizenz veröffentlicht; Nutzung und Betrieb nur mit Vertrag. Fassungen bis einschließlich Commit `c6137e8` stehen unter AGPL-3.0 und bleiben unter dieser Lizenz. Fremde Bestandteile behalten ihre eigene Lizenz: OMG SysML v2 Pilot Implementation (EPL-2.0).
+© 2026 Panagiotis Herbe, alle Rechte vorbehalten ([`LICENSE`](LICENSE)). Diese Demo-Version ist nicht unter einer offenen Lizenz veröffentlicht; Nutzung und Betrieb nur mit Vertrag. Fassungen bis einschließlich Commit `c6137e8` stehen unter AGPL-3.0-only und bleiben unter dieser Lizenz. Fremde Bestandteile behalten ihre eigene Lizenz: OMG SysML v2 Pilot Implementation (EPL-2.0).
 
 Panagiotis Herbe · [panoherbe.com](https://panoherbe.com) · [kontakt@panoherbe.com](mailto:kontakt@panoherbe.com)
